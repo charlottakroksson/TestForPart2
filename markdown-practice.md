@@ -28,7 +28,6 @@ The constructor in Die takes a random number generator (rng). If we don't pass i
 This is useful when testing the code because we can use FixedRandom to decide which values we want the dice to return. This way we already know what result to expect and can check if the code works as intended.
 
 
-## Measurements
 
 ## Measurements
 
