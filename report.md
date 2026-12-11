@@ -99,15 +99,29 @@ After fixing the bug, I ran all the Pig tests again and all 27 tests passed.
 - Fixtures and parametrization make it easier to write tests without repeating code.
 - I learned that 100% coverage does not mean that the code is free from bugs. It is also important to test different situations and boundary values.
 - Unit tests make it easier to change the code and check that existing functionality still works.
+
 ## 4 TDD
 
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
 
+In this exercise, I worked with the Red-Green-Refactor cycle. I started by writing a failing test, marked it with `xfail` and made a commit. I then wrote the code needed to make the test pass, removed the `xfail` mark and made a new commit. I also refactored the code to improve readability without changing its behaviour.
+
+**Evidence from my Git history:**
+
+- `09323f6` – Red: HoldAt rolls when the turn total is 0
+- `29b271c` – Green: HoldAt rolls when the turn total is 0
+
 ### An open question
 
+How much should I think about the implementation before writing the first test?
+
 ### What I think now
+
+I found this exercise more difficult than Exercise 04 (Unit Testing). I thought it would be easier because I already had a list of what to test. However, I found it difficult to know how much each test should cover. It felt a bit backwards because I often started thinking about how to make the test pass before I had even written the failing test.
+
+I also felt that I lost some of my creativity because I was focusing more on following the TDD process than on exploring different ways to write the code. This might be because I am not used to working this way yet.
 
 ## 5 Code that is hard to test
 
