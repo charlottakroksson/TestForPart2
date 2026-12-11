@@ -56,12 +56,49 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
+
 ### What I did
+
+- I created a test list before writing the unit tests for the game of Pig.
+- I used a fixture to create a new game for each test.
+- I used FakeDie to control the dice rolls.
+- I used parametrization to test different values without repeating code.
+- I used `pytest.raises()` to test error handling.
+
+I reached 100% line and branch coverage in `game.py`.
+
+![Coverage results](img/pig-coverage.png)
+
+*100% coverage before fixing the bug.*
+
+Even though the coverage was 100%, the test `test_a_score_exactly_at_the_goal_wins` failed when the player reached exactly 20 points.
+
+![Failed test](img/pig-failed-test.png)
+
+*The failed test.*
+
+I fixed the bug by changing `>` to `>=` in the `hold()` method. This allows the player to win when the score is equal to or higher than the goal.
+
+![Code change](img/pig-code-change.png)
+
+*The change in game.py.*
+
+After fixing the bug, I ran all the Pig tests again and all 27 tests passed.
+
+![Passed tests](img/pig-passed-tests.png)
+
+*Test results after fixing the bug.*
 
 ### An open question
 
+- How do I know when I have written enough tests if 100% coverage does not guarantee that the code is correct?
+
 ### What I think now
 
+- Writing a test list before writing the tests helped me understand what needed to be tested.
+- Fixtures and parametrization make it easier to write tests without repeating code.
+- I learned that 100% coverage does not mean that the code is free from bugs. It is also important to test different situations and boundary values.
+- Unit tests make it easier to change the code and check that existing functionality still works.
 ## 4 TDD
 
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
