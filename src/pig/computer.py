@@ -11,5 +11,9 @@ class HoldAt:
 
         return game.turn_total < self.limit
 
+
 def play_turn(game, strategy):
-    pass
+    while strategy.wants_to_roll(game):
+        game.roll()
+
+    game.hold()
