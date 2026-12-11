@@ -41,3 +41,15 @@ def test_hold_at_20_holds_when_the_turn_total_is_20(game):
     game.turn_total = 20
 
     assert not strategy.wants_to_roll(game)
+
+@pytest.mark.parametrize("turn_total, expected", [
+    (19, True),
+    (25, False),
+])
+def test_hold_at_20_below_and_above_limit(game, turn_total, expected):
+    strategy = HoldAt(20)
+    game.turn_total = turn_total
+
+    assert strategy.wants_to_roll(game) == expected
+
+
