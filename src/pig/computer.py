@@ -10,3 +10,6 @@ class HoldAt:
             return False
 
         return game.turn_total < self.limit
+
+def play_turn(game, strategy):
+    pass
