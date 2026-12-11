@@ -16,7 +16,7 @@
 # [X] 9. Stops on a 1
 # [X] 10. Returns the values it rolled
 # [X] 11. Can win the game
-# [ ] 12. Two computer players play a whole game to the end
+# [X] 12. Two computer players play a whole game to the end
 
 import pytest
 
@@ -124,3 +124,13 @@ def test_play_turn_can_win_the_game(game, fake_die):
 
     assert game.is_over()
     assert game.winner == "Ada"
+
+
+def test_a_game_between_two_computer_players_ends():
+    game = PigGame(["Ada", "Bo"])
+    players = {"Ada": HoldAt(20), "Bo": HoldAt(25)}
+
+    while not game.is_over():
+        play_turn(game, players[game.player])
+
+    assert game.scores[game.winner] >= 100
