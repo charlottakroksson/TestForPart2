@@ -13,7 +13,7 @@
 
 # play_turn
 # [X] 8. Rolls until the strategy holds, then holds
-# [ ] 9. Stops on a 1
+# [X] 9. Stops on a 1
 # [ ] 10. Returns the values it rolled
 # [ ] 11. Can win the game
 # [ ] 12. Two computer players play a whole game to the end
@@ -96,7 +96,6 @@ def test_play_turn_rolls_until_the_strategy_holds(game, fake_die):
     assert game.player == "Bo"
 
 
-@pytest.mark.xfail(strict=True, reason="play_turn does not stop when rolling a one")
 def test_play_turn_stops_when_rolling_a_one(game, fake_die):
     strategy = HoldAt(20)
     game.die = fake_die(5, 1)
