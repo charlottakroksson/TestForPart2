@@ -94,3 +94,14 @@ def test_play_turn_rolls_until_the_strategy_holds(game, fake_die):
 
     assert game.scores["Ada"] == 22
     assert game.player == "Bo"
+
+
+@pytest.mark.xfail(strict=True, reason="play_turn does not stop when rolling a one")
+def test_play_turn_stops_when_rolling_a_one(game, fake_die):
+    strategy = HoldAt(20)
+    game.die = fake_die(5, 1)
+
+    play_turn(game, strategy)
+
+    assert game.scores["Ada"] == 0
+    assert game.player == "Bo"
