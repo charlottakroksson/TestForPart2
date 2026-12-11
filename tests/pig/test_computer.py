@@ -15,7 +15,7 @@
 # [X] 8. Rolls until the strategy holds, then holds
 # [X] 9. Stops on a 1
 # [X] 10. Returns the values it rolled
-# [ ] 11. Can win the game
+# [X] 11. Can win the game
 # [ ] 12. Two computer players play a whole game to the end
 
 import pytest
@@ -113,3 +113,14 @@ def test_play_turn_returns_the_values_rolled(game, fake_die):
     values = play_turn(game, strategy)
 
     assert values == [6, 6, 6, 4]
+
+
+def test_play_turn_can_win_the_game(game, fake_die):
+    strategy = HoldAt(20)
+    game.scores["Ada"] = 95
+    game.die = fake_die(6)
+
+    play_turn(game, strategy)
+
+    assert game.is_over()
+    assert game.winner == "Ada"
