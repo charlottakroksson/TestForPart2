@@ -13,10 +13,13 @@ class HoldAt:
 
 
 def play_turn(game, strategy):
+    values = []
     while strategy.wants_to_roll(game):
         value = game.roll()
+        values.append(value)
 
         if value == 1:
-            return
+            return values
 
     game.hold()
+    return values
