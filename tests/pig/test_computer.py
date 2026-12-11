@@ -8,7 +8,7 @@
 # [X] 3. HoldAt(20) rolls at 19 and holds at 25
 # [X] 4. The limit is 20 by default
 # [X] 5. HoldAt(10) holds at 10
-# [ ] 6. Holds below the limit when holding wins the game
+# [X] 6. Holds below the limit when holding wins the game
 # [ ] 7. Rolls when holding is one short of winning
 
 # play_turn
@@ -70,7 +70,6 @@ def test_hold_at_10_holds_when_the_turn_total_is_10(game):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="Strategy does not check if holding wins the game")
 def test_hold_at_holds_when_holding_wins_the_game(game):
     strategy = HoldAt(20)
     game.scores[game.player] = 95
